@@ -4,20 +4,20 @@
 # (atmoz/sftp, bytemark/webdav) keep "latest" but are fixed by digest.
 services:
   test:
-    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+    image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
     container_name: test
     command: ["sleep", "infinity"]
     volumes:
       - ./volumes/test_data:/data
       - ./volumes/test_config:/config
   test_db:
-    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+    image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
     container_name: test_db
     command: ["sleep", "infinity"]
     volumes:
       - ./volumes/test_db_data:/config
   test_broker:
-    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+    image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
     container_name: test_broker
     command: ["sleep", "infinity"]
     volumes:
@@ -70,7 +70,7 @@ services:
   # operations as that uid, which can't write into a root-owned directory
   # — this is what "cannot create path: permission denied" was.
   test_sftp_init:
-    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+    image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
     container_name: test_sftp_init
     volumes:
       - test_sftp_upload:/upload
@@ -92,7 +92,7 @@ services:
   # bytemark/webdav's runtime user inside the container isn't confirmed,
   # so this uses a permissive chmod rather than a specific chown.
   test_webdav_init:
-    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+    image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
     container_name: test_webdav_init
     volumes:
       - test_webdav_data:/dav
@@ -159,7 +159,7 @@ services:
   # startup, which would need its own readiness retry loop) is enough —
   # test_gcs depends on this finishing first.
   test_gcs_init:
-    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+    image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
     container_name: test_gcs_init
     volumes:
       - test_gcs_data:/data
@@ -185,7 +185,7 @@ services:
   # password auth — switching that container's auth mode would break
   # kopia's own sftp integration test.
   test_restic_sftp_init:
-    image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+    image: busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5
     container_name: test_restic_sftp_init
     volumes:
       - test_restic_sftp_upload:/upload
